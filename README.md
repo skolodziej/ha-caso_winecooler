@@ -1,6 +1,6 @@
 # CASO Wine Cooler — Home Assistant Integration
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Default-blue.svg)](https://github.com/hacs/integration)
 
 > **Disclaimer:** This integration was generated with the assistance of AI (Claude by Anthropic). Use at your own risk.
 
@@ -31,12 +31,24 @@ Both also expose the last device report timestamp (sensor).
 - [HACS](https://hacs.xyz) installed
 - A CASO API key — get one at [casoapp.com/apikey](https://www.casoapp.com/apikey)
 
-### Add the repository
+### Install via HACS
 
-1. **HACS → Integrations → ⋮ → Custom repositories**
+This integration is in the default HACS store:
+
+1. Open **HACS** and search for **CASO Wine Cooler**.
+2. Select it, click **Download**, and restart Home Assistant.
+
+<details>
+<summary>Not listed yet? Add it as a custom repository</summary>
+
+The default store can take a little while to sync. In the meantime:
+
+1. **HACS → ⋮ → Custom repositories**
 2. URL: `https://github.com/skolodziej/ha-caso_winecooler`
 3. Category: **Integration** → **Add**
-4. Install **CASO Wine Cooler** and restart Home Assistant
+4. Download **CASO Wine Cooler** and restart Home Assistant
+
+</details>
 
 ### Setup
 
