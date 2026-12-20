@@ -47,7 +47,7 @@ All API calls go through `CasoWinecoolerCoordinator` (one per config entry), whi
 - **`coordinator.py`** — single source of truth for all HTTP calls and rate limiting; `_fetch_status` picks the wine (`POST Winecooler/Status`) or BBQ (`GET BbqCooler/GetStatus`) endpoint; `async_set_light` sends the wine (`zone`/`lightOn`) or BBQ (`light`) payload and updates coordinator state directly from the API response (no extra poll needed)
 - **`entity.py`** — `CasoEntity` base class shared by all platforms; holds `device_info` (model = "BBQ Cooler"/"Wine Cooler"), `_attr_has_entity_name`, and common `__init__`; also exports `is_two_zone()`
 - **`config_flow.py`** — two-step flow: API key → device selection; `GetDevices` and the BBQ-detection probe (`_detect_device_type`) are the only calls made outside the coordinator
-- **`__init__.py`** — creates coordinator (passing `device_type`), calls `first_refresh`, then sets up platforms
+- **`__init__.py`** — creates coordinator (passing the `ConfigEntry` and `device_type`), calls `first_refresh`, stores the coordinator on `entry.runtime_data`, then sets up platforms. The coordinator is passed its `config_entry` explicitly (required by HA core; relying on the implicit ContextVar is deprecated), and the typed `CasoConfigEntry` alias (from `coordinator.py`) is what platforms read via `entry.runtime_data` — no `hass.data`
 - **`sensor.py`** / **`light.py`** / **`binary_sensor.py`** — all extend `CasoEntity` + the platform entity class, read from `coordinator.data`, and branch on `coordinator.is_bbq` to create the right entities
 
 ### Rate limiting & requests

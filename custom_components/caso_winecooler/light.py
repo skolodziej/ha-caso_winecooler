@@ -6,14 +6,12 @@ from dataclasses import dataclass
 from typing import Any
 
 from homeassistant.components.light import ColorMode, LightEntity, LightEntityDescription
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import UpdateFailed
 
-from .const import DOMAIN
-from .coordinator import CasoWinecoolerCoordinator
+from .coordinator import CasoConfigEntry
 from .entity import CasoEntity, is_two_zone
 
 _LOGGER = logging.getLogger(__name__)
@@ -60,10 +58,10 @@ BBQ_LIGHT_DESCRIPTION = CasoLightDescription(
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: CasoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    coordinator: CasoWinecoolerCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     data = coordinator.data or {}
 
     entities: list[CasoLightEntity] = []

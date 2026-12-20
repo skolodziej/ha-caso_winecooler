@@ -11,14 +11,12 @@ from homeassistant.components.sensor import (
     SensorEntityDescription,
     SensorStateClass,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 import homeassistant.util.dt as dt_util
 
-from .coordinator import CasoWinecoolerCoordinator
-from .const import DOMAIN
+from .coordinator import CasoConfigEntry
 from .entity import CasoEntity, is_two_zone
 
 
@@ -110,10 +108,10 @@ BBQ_SENSOR_DESCRIPTIONS: tuple[CasoSensorDescription, ...] = (
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: CasoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    coordinator: CasoWinecoolerCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     data = coordinator.data or {}
 
     if coordinator.is_bbq:

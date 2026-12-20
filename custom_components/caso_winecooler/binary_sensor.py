@@ -8,12 +8,10 @@ from homeassistant.components.binary_sensor import (
     BinarySensorEntity,
     BinarySensorEntityDescription,
 )
-from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DOMAIN
-from .coordinator import CasoWinecoolerCoordinator
+from .coordinator import CasoConfigEntry
 from .entity import CasoEntity, is_two_zone
 
 
@@ -54,10 +52,10 @@ BBQ_BINARY_SENSOR_DESCRIPTIONS: tuple[CasoBinarySensorDescription, ...] = (
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
+    entry: CasoConfigEntry,
     async_add_entities: AddEntitiesCallback,
 ) -> None:
-    coordinator: CasoWinecoolerCoordinator = hass.data[DOMAIN][entry.entry_id]
+    coordinator = entry.runtime_data
     data = coordinator.data or {}
 
     if coordinator.is_bbq:

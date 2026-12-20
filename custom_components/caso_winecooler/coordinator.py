@@ -6,6 +6,7 @@ from datetime import timedelta
 
 import aiohttp
 
+from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -14,6 +15,9 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from .const import API_BASE, DEVICE_TYPE_BBQ, DEVICE_TYPE_WINE
 
 _LOGGER = logging.getLogger(__name__)
+
+# Typed config entry whose runtime_data holds the coordinator.
+CasoConfigEntry = ConfigEntry["CasoWinecoolerCoordinator"]
 
 # Minimum seconds between any two API requests (stays well within 5 req/min limit)
 _MIN_REQUEST_INTERVAL = 15.0
@@ -52,6 +56,7 @@ class CasoWinecoolerCoordinator(DataUpdateCoordinator):
     def __init__(
         self,
         hass: HomeAssistant,
+        config_entry: ConfigEntry,
         api_key: str,
         device_id: str,
         device_name: str,
@@ -61,6 +66,7 @@ class CasoWinecoolerCoordinator(DataUpdateCoordinator):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=config_entry,
             name=f"CASO {device_name}",
             update_interval=timedelta(seconds=scan_interval),
         )
